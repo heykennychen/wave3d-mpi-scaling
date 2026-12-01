@@ -1,0 +1,14 @@
+name: wave3d
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - mpi4py
+  - numpy
+  - numba
+  # analysis notebook
+  - pandas
+  - matplotlib
+  - jinja2
+  - jupyterlab

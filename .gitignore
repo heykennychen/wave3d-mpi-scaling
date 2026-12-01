@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+.env
+
+# Slurm job output (keep the directory: Slurm will not create it)
+logs/*
+!logs/.gitkeep
