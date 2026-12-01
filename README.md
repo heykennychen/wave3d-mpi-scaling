@@ -72,3 +72,8 @@ Dirichlet boundaries, median of 5 trials. Speedup is relative to the p = 1 run (
 Slabs cannot use more than 128 ranks on a 128³ grid.
 
 ![Strong scaling speedup](figures/fig1_speedup.png)
+
+### Key Findings
+- **Verification:** All Dirichlet runs match the serial max error (`3.103e-5`) to 13 significant digits; periodic runs at `p = 64` agree on the same `L2` norm (`490.10`).
+- **Why pencils win:** At `p = 64`, pencils edge out cubes on computation (`0.181 s` vs. `0.200 s`); at `p = 512` across 6 nodes, cubes' 6 messages/rank, non-contiguous face packing, and `reorder=False` x-neighbor stride (64 vs. 16) outweigh their 2× smaller halo volume (`t_comm` `0.160 s` vs. `0.062 s`).
+- **Cache effect:** From `p = 64` to `512`, cubes' compute time drops `10.7×` vs. `4.6×` for pencils, consistent with cubes' 5 active stencil planes (`~13 KiB`) fitting inside the 32 KiB L1D cache while pencils' (`~51 KiB`) spill to L2.
